@@ -1,0 +1,71 @@
+Python 3.12.16
+5.2.20
+System check identified no issues (0 silenced).
+No changes detected
+{
+  "train_rows": 63,
+  "test_rows": 42,
+  "train_merchants": 21,
+  "test_merchants": 14,
+  "scores": [
+    {
+      "method": "Keyword rules",
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    {
+      "method": "TF-IDF + Logistic Regression",
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  ]
+}
+Synthetic examples only; not evidence of real-world accuracy.
+  Applying sessions.0001_initial... OK
+  Applying transactions.0001_initial...test_duplicate_registration (accounts.tests.AuthTests.test_duplicate_registration) ... ok
+test_invalid_login (accounts.tests.AuthTests.test_invalid_login) ... ok
+test_login_logout (accounts.tests.AuthTests.test_login_logout) ... ok
+test_mismatched_passwords (accounts.tests.AuthTests.test_mismatched_passwords) ... ok
+test_registration_and_hashing (accounts.tests.AuthTests.test_registration_and_hashing) ... ok
+test_weak_password (accounts.tests.AuthTests.test_weak_password) ... ok
+test_amount_validation (transactions.tests.APITests.test_amount_validation) ... ok
+test_auth_required (transactions.tests.APITests.test_auth_required) ... ok
+test_create_edit_delete (transactions.tests.APITests.test_create_edit_delete) ... ok
+test_private_list_and_detail (transactions.tests.APITests.test_private_list_and_detail) ... ok
+test_session_api_csrf (transactions.tests.APITests.test_session_api_csrf) ... ok
+test_bad_header (transactions.tests.CSVTests.test_bad_header) ... ok
+test_invalid_csv_blocks_confirmation (transactions.tests.CSVTests.test_invalid_csv_blocks_confirmation) ... ok
+test_preview_duplicate_and_confirm (transactions.tests.CSVTests.test_preview_duplicate_and_confirm) ... ok
+test_wrong_token (transactions.tests.CSVTests.test_wrong_token) ... ok
+test_merchant_disjoint_and_comparison (transactions.tests.ModelEvaluationTests.test_merchant_disjoint_and_comparison) ... ok
+test_anonymous_redirect (transactions.tests.TransactionTests.test_anonymous_redirect) ... ok
+test_categorization_page (transactions.tests.TransactionTests.test_categorization_page) ... ok
+test_create_and_decimal (transactions.tests.TransactionTests.test_create_and_decimal) ... ok
+test_csrf_required (transactions.tests.TransactionTests.test_csrf_required) ... ok
+test_dashboard_is_private_and_exact (transactions.tests.TransactionTests.test_dashboard_is_private_and_exact) ... ok
+test_edit_delete_private (transactions.tests.TransactionTests.test_edit_delete_private) ... ok
+test_invalid_amount (transactions.tests.TransactionTests.test_invalid_amount) ... ok
+test_list_private (transactions.tests.TransactionTests.test_list_private) ... ok
+test_own_edit_delete (transactions.tests.TransactionTests.test_own_edit_delete) ... ok
+test_suggestion (transactions.tests.TransactionTests.test_suggestion) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.070s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
+
+Mac compatibility check: all nine pinned wheels downloaded successfully for CPython 3.14, macosx_12_0_x86_64. Installation and execution on the actual Mac have not been tested.
+asgiref-3.14.0-py3-none-any.whl
+django-5.2.20-py3-none-any.whl
+djangorestframework-3.18.3-py3-none-any.whl
+joblib-1.5.3-py3-none-any.whl
+numpy-2.3.5-cp314-cp314-macosx_10_15_x86_64.whl
+scikit_learn-1.8.0-cp314-cp314-macosx_10_15_x86_64.whl
+scipy-1.17.0-cp314-cp314-macosx_10_14_x86_64.whl
+sqlparse-0.6.1-py3-none-any.whl
+threadpoolctl-3.6.0-py3-none-any.whl
+
+Sample CSV smoke check: 20 rows accepted; dashboard renders 4 activity months.

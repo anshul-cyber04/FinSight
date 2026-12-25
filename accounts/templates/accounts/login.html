@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Sign in | FinSight{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand"><span class="brand-mark">F</span> FinSight</div>
+  <h1>Welcome back</h1><p class="muted">Sign in to your personal workspace.</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button class="primary full" type="submit">Sign in</button></form>
+  <p class="muted">New to FinSight? <a href="{% url 'accounts:register' %}">Create account</a></p>
+</section>
+{% endblock %}

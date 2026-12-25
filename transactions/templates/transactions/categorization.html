@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Categorization | FinSight{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>Category model comparison</h1><p class="muted">Keyword rules versus TF-IDF + Logistic Regression.</p></div></header>
+<div class="notice warning">Synthetic examples only. Generic category words are deliberately present in the generated descriptions; scores are illustrative, not evidence of real banking accuracy.</div>
+<div class="metrics"><section class="panel"><span>Training examples</span><strong>{{ report.train_rows }}</strong><small>{{ report.train_merchants }} distinct merchants</small></section><section class="panel"><span>Held-out examples</span><strong>{{ report.test_rows }}</strong><small>{{ report.test_merchants }} different merchants</small></section></div>
+<section class="panel"><h2>Same held-out test set</h2><table><thead><tr><th>Method</th><th>Accuracy (0–1)</th><th>Macro F1 (0–1)</th></tr></thead><tbody>{% for score in report.scores %}<tr><td>{{ score.method }}</td><td>{{ score.accuracy|floatformat:3 }}</td><td>{{ score.macro_f1|floatformat:3 }}</td></tr>{% endfor %}</tbody></table><p class="muted">Training and test merchant names are disjoint. Training is deterministic; manual category corrections do not retrain the model.</p></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Create account | FinSight{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand"><span class="brand-mark">F</span> FinSight</div>
+  <h1>Create your account</h1><p class="muted">Track and understand your demo finances.</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary full" type="submit">Create account</button></form>
+  <p class="muted">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+</section>
+{% endblock %}

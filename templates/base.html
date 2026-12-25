@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FinSight{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<aside class="sidebar">
+    <a class="brand" href="{% url 'transactions:list' %}"><span class="brand-mark">F</span> FinSight</a>
+    <nav>
+        <a href="{% url 'transactions:dashboard' %}">Dashboard</a>
+        <a href="{% url 'transactions:list' %}">Transactions</a>
+        <a href="{% url 'transactions:import' %}">CSV import</a>
+        <a href="{% url 'transactions:categorization' %}">Categorization</a>
+        <a href="/api/transactions/">REST API</a>
+    </nav>
+    <div class="profile"><span class="avatar">{{ user.username|slice:":1"|upper }}</span><span>{{ user.username }}</span>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="subtle" type="submit">Log out</button></form>
+    </div>
+</aside>
+{% endif %}
+<main class="{% if user.is_authenticated %}workspace{% else %}auth-layout{% endif %}">
+{% if messages %}{% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+<footer>FinSight · Demo project · Use fictional financial data only.</footer>
+</main>
+</body>
+</html>

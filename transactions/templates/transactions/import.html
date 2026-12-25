@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}CSV import | FinSight{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>CSV import</h1><p class="muted">Validate and review your transactions before saving.</p></div></header>
+<section class="panel"><h2>Upload a file</h2><p>UTF-8 CSV, maximum 1 MB and 500 rows. Use positive amounts and <code>income</code> or <code>expense</code>.</p>
+<pre>date,merchant,description,amount,kind,category
+2026-11-01,Amber Spoon,Lunch,180.00,expense,food</pre>
+<p class="muted">Description and category are optional columns; empty category defaults to Other. Use category codes from the transaction form.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit" name="action" value="preview">Preview transactions</button></form>
+{% if errors %}<div class="notice error"><strong>Correct these errors before importing:</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}</section>
+{% if rows %}<section class="panel"><h2>Preview · {{ rows|length }} valid rows</h2><p class="muted">Duplicate rows are flagged and skipped on confirmation. No rows have been saved yet.</p>
+<div class="table-scroll"><table><thead><tr><th>Row</th><th>Date</th><th>Merchant</th><th>Amount</th><th>Type</th><th>Category</th><th>Status</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.line }}</td><td>{{ row.data.date }}</td><td>{{ row.data.merchant }}</td><td>₹{{ row.data.amount }}</td><td>{{ row.data.kind }}</td><td>{{ row.data.category }}</td><td>{% if row.duplicate %}<span class="pill warning">Duplicate · skipped</span>{% else %}Ready{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if token %}<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="primary" name="action" value="confirm" type="submit">Confirm import</button></form>{% endif %}</section>{% endif %}
+{% endblock %}

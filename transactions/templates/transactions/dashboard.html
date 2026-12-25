@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FinSight{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>Dashboard</h1><p class="muted">Overview of your demo transactions.</p></div><a class="button primary" href="{% url 'transactions:add' %}">+ Add transaction</a></header>
+<div class="metrics"><section class="panel"><span class="muted">Total income</span><strong class="income">₹{{ income|floatformat:2 }}</strong></section><section class="panel"><span class="muted">Total expenses</span><strong class="expense">₹{{ expense|floatformat:2 }}</strong></section><section class="panel"><span class="muted">Net balance</span><strong>₹{{ balance|floatformat:2 }}</strong></section></div>
+<div class="charts"><section class="panel"><h2>Monthly trend</h2><p class="muted">Last 12 months with activity · INR</p><div class="legend"><span class="income">● Income</span> <span class="expense">● Expense</span></div>
+{% for row in monthly %}<div class="month"><strong>{{ row.month }}</strong><div><div class="bar-track"><div class="bar green" style="width:{{ row.income_width }}%"></div></div><small>₹{{ row.income|floatformat:2 }}</small><div class="bar-track"><div class="bar orange" style="width:{{ row.expense_width }}%"></div></div><small>₹{{ row.expense|floatformat:2 }}</small></div></div>{% empty %}<p class="empty">Add transactions to see monthly activity.</p>{% endfor %}</section>
+<section class="panel"><h2>Spending by category</h2><p class="muted">Share of all expenses · INR</p>{% for row in breakdown %}<div class="category-row"><div><strong>{{ row.label }}</strong><span>₹{{ row.amount|floatformat:2 }} · {{ row.width }}%</span></div><div class="bar-track"><div class="bar green" style="width:{{ row.width }}%"></div></div></div>{% empty %}<p class="empty">No expenses yet.</p>{% endfor %}</section></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+date,merchant,description,amount,kind,category
+2026-09-01,Harbor Labs,Monthly salary,32000.00,income,salary
+2026-09-03,Amber Spoon,Lunch meal,240.00,expense,food
+2026-09-07,Atlas Ride,Taxi ride,380.00,expense,transport
+2026-09-12,Blue Utility,Electricity bill,950.00,expense,bills
+2026-09-17,Coral Market,Clothes purchase,1800.00,expense,shopping
+2026-10-01,Harbor Labs,Monthly salary,32000.00,income,salary
+2026-10-04,Cedar Plate,Dinner meal,480.00,expense,food
+2026-10-06,Silver Wheels,Train fare,520.00,expense,transport
+2026-10-11,Cloud Fiber,Internet payment,750.00,expense,bills
+2026-10-20,Moon Stage,Concert event,1100.00,expense,entertainment
+2026-11-01,Harbor Labs,Monthly salary,33000.00,income,salary
+2026-11-03,Maple Kitchen,Coffee snack,180.00,expense,food
+2026-11-08,Indigo Store,Shoes order,2400.00,expense,shopping
+2026-11-12,River Power,Water utility,680.00,expense,bills
+2026-11-19,Metro Finch,Bus ticket,320.00,expense,transport
+2026-12-01,Harbor Labs,Monthly salary,33000.00,income,salary
+2026-12-05,Lotus Bowl,Dinner meal,650.00,expense,food
+2026-12-10,Comet Screen,Movie ticket,480.00,expense,entertainment
+2026-12-15,Quartz Connect,Internet payment,750.00,expense,bills
+2026-12-18,Pine Transit,Taxi ride,290.00,expense,transport

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Transaction | FinSight{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>{% if item %}Edit{% else %}Add{% endif %} transaction</h1><p class="muted">Amounts are positive; choose income or expense separately.</p></div></header>
+<section class="panel form-panel">
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<div class="suggest-box"><button type="button" class="secondary" id="suggest">Suggest category</button><div id="suggestions" aria-live="polite"></div><p class="muted">Suggestions use synthetic data. You can override the category before saving.</p></div>
+<div class="actions"><button class="primary" type="submit">Save transaction</button><a class="button secondary" href="{% url 'transactions:list' %}">Cancel</a></div></form>
+</section>
+<script>
+document.getElementById("suggest").addEventListener("click", async () => {
+ const out = document.getElementById("suggestions"); out.textContent = "Checking…";
+ const params = new URLSearchParams({merchant: document.getElementById("id_merchant").value, description: document.getElementById("id_description").value});
+ try {
+   const response = await fetch("{% url 'transactions:suggest' %}?" + params);
+   const data = await response.json(); out.textContent = "";
+   if (!response.ok) { out.textContent = data.error || "Suggestion unavailable."; return; }
+   for (const [label, value] of [["Keyword", data.keyword], ["ML", data.ml]]) {
+     const button = document.createElement("button"); button.type = "button"; button.className = "secondary";
+     button.textContent = label + ": " + value; button.addEventListener("click", () => { document.getElementById("id_category").value = value; });
+     out.append(button);
+   }
+ } catch { out.textContent = "Could not load suggestions. Choose a category manually."; }
+});
+</script>
+{% endblock %}

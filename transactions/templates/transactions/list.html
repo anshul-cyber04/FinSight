@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Transactions | FinSight{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>Transactions</h1><p class="muted">View and manage your income and expenses.</p></div><a class="button primary" href="{% url 'transactions:add' %}">+ Add transaction</a></header>
+<section class="panel">
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search merchant or description" aria-label="Search">
+  <select name="kind" aria-label="Transaction type"><option value="">All types</option><option value="income" {% if kind == 'income' %}selected{% endif %}>Income</option><option value="expense" {% if kind == 'expense' %}selected{% endif %}>Expense</option></select>
+  <button class="secondary" type="submit">Filter</button>
+</form>
+<div class="table-scroll"><table>
+<thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Type</th><th class="num">Amount (INR)</th><th>Actions</th></tr></thead>
+<tbody>{% for item in page %}
+<tr><td>{{ item.date|date:"d M Y" }}</td><td><strong>{{ item.merchant }}</strong><small>{{ item.description }}</small></td><td><span class="pill">{{ item.get_category_display }}</span></td><td>{{ item.get_kind_display }}</td><td class="num {{ item.kind }}">{% if item.kind == 'expense' %}−{% else %}+{% endif %}₹{{ item.amount|floatformat:2 }}</td><td class="actions"><a href="{% url 'transactions:edit' item.pk %}">Edit</a> <a class="danger-text" href="{% url 'transactions:delete' item.pk %}">Delete</a></td></tr>
+{% empty %}<tr><td colspan="6" class="empty">No transactions found. Add a fictional transaction or import the sample CSV.</td></tr>{% endfor %}</tbody>
+</table></div>
+<div class="pagination">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ q|urlencode }}&kind={{ kind }}">Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ q|urlencode }}&kind={{ kind }}">Next</a>{% endif %}</div>
+</section>
+{% endblock %}

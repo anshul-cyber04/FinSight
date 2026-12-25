@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header"><h1>Delete transaction</h1></header>
+<section class="panel form-panel"><p>Delete <strong>{{ item.merchant }}</strong> for ₹{{ item.amount }} on {{ item.date }}? This cannot be undone.</p>
+<form method="post">{% csrf_token %}<button class="danger" type="submit">Delete transaction</button> <a class="button secondary" href="{% url 'transactions:list' %}">Cancel</a></form></section>
+{% endblock %}
